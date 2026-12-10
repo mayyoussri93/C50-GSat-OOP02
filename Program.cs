@@ -77,6 +77,33 @@ namespace C50_GSat_OOP02
         //Create a constructor that initializes all inherited members and the new properties
 
         #endregion
+
+
+        #region
+        //3. DeliveryCenter Class
+        //        Extend your DeliveryCenter class.
+        //The class should contain:
+        //Member Type
+        //CenterName string
+        //Shipments Shipment[]
+        //Requirements:
+        //● The center can store up to 20 shipments.
+        //● The Shipment array must be private.
+        //● Keep the indexers from Assignment 01.
+        //● Keep the AddShipment() method from Assignment 01.
+        //Add the following methods:
+        //RemoveShipment
+        //Searches for a shipment using its tracking code.
+        //If found:
+        //● Remove the shipment.
+        //● Return true.
+        //Otherwise:
+        //● Return false.
+        //PrintAllShipments
+        //        void PrintAllShipments()
+        //Print all stored shipments.
+
+        #endregion
         static void Main(string[] args)
         {
             Console.WriteLine("Hello, World!");

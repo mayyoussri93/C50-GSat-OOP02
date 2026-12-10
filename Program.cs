@@ -102,11 +102,113 @@ namespace C50_GSat_OOP02
         //PrintAllShipments
         //        void PrintAllShipments()
         //Print all stored shipments.
-
+        //Q5. Main Method
         #endregion
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            static void Main(string[] args)
+            {
+                // 1 & 2. Create DeliveryCenter and read CenterName
+                DeliveryCenter center = new DeliveryCenter();
+                Console.WriteLine("Enter Delivery Center Name:");
+                center.CenterName = Console.ReadLine();
+
+                // 3 & 6. Read data and create StandardShipment
+                Console.WriteLine("\n--- Enter Standard Shipment Data ---");
+                StandardShipment standard = new StandardShipment(
+                    ReadString("Tracking Code: "),
+                    ReadString("Description: "),
+                    ReadDecimal("Weight: "),
+                    ReadDecimal("Delivery Fee: "),
+                    ReadAddress()
+                );
+
+                // 4 & 6. Read data and create ExpressShipment
+                Console.WriteLine("\n--- Enter Express Shipment Data ---");
+                ExpressShipment express = new ExpressShipment(
+                    ReadString("Tracking Code: "),
+                    ReadString("Description: "),
+                    ReadDecimal("Weight: "),
+                    ReadDecimal("Delivery Fee: "),
+                    ReadAddress(),
+                    ReadDecimal("Extra Fee: ")
+                );
+
+                // 5 & 6. Read data and create InternationalShipment
+                Console.WriteLine("\n--- Enter International Shipment Data ---");
+                InternationalShipment international = new InternationalShipment(
+                    ReadString("Tracking Code: "),
+                    ReadString("Description: "),
+                    ReadDecimal("Weight: "),
+                    ReadDecimal("Delivery Fee: "),
+                    ReadAddress(),
+                    ReadString("Destination Country: "),
+                    ReadDecimal("Customs Fee: ")
+                );
+
+                // 7. Add the shipments to the delivery center
+                Console.WriteLine();
+                if (center.AddShipment(standard)) Console.WriteLine("Shipment Added Successfully.");
+                if (center.AddShipment(express)) Console.WriteLine("Shipment Added Successfully.");
+                if (center.AddShipment(international)) Console.WriteLine("Shipment Added Successfully.");
+                Console.WriteLine();
+
+                // 8. Print all shipments
+                center.PrintAllShipments();
+
+                // 9. Search for a shipment using the existing tracking code indexer
+                Console.WriteLine("\nEnter Tracking Code to Search:");
+                string searchCode = Console.ReadLine();
+                Shipment found = center[searchCode];
+                if (found != null)
+                {
+                    found.PrintShipment();
+                }
+                else
+                {
+                    Console.WriteLine("Shipment not found.");
+                }
+
+                // 10. Remove one shipment using its tracking code
+                Console.WriteLine("\nEnter Tracking Code to Remove:");
+                string removeCode = Console.ReadLine();
+                if (center.RemoveShipment(removeCode))
+                {
+                    Console.WriteLine("\nShipment Removed Successfully.\n");
+                }
+                else
+                {
+                    Console.WriteLine("\nShipment Not Found.\n");
+                }
+
+                // 11. Print the remaining shipments
+                Console.WriteLine("==========================================");
+                Console.WriteLine("Remaining Shipments");
+                center.PrintAllShipments();
+            }
+
+            static string ReadString(string prompt)
+            {
+                Console.Write(prompt);
+                return Console.ReadLine();
+            }
+
+            static decimal ReadDecimal(string prompt)
+            {
+                Console.Write(prompt);
+                return decimal.Parse(Console.ReadLine());
+            }
+
+            static DeliveryAddress ReadAddress()
+            {
+                Console.Write("City: ");
+                string city = Console.ReadLine();
+                Console.Write("Street: ");
+                string street = Console.ReadLine();
+                Console.Write("Building Number: ");
+                int building = int.Parse(Console.ReadLine());
+                return new DeliveryAddress(city, street, building);
+            }
         }
     }
 }

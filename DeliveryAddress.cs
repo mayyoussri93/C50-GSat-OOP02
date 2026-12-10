@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace C50_GSat_OOP01
+namespace C50_GSat_OOP02
 {
-    internal struct DeliveryAddress
+    public struct DeliveryAddress
     {
         public string City { set; get; }
         public string Street { set; get; }

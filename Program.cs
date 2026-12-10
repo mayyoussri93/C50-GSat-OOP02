@@ -1,4 +1,5 @@
 ﻿using System.Runtime.Intrinsics.X86;
+using System.Threading.Channels;
 
 namespace C50_GSat_OOP02
 {
@@ -18,6 +19,18 @@ namespace C50_GSat_OOP02
         //Structs, being value types, are allocated on the stack,
         //which can lead to performance issues when dealing with large data structures.
 
+        #endregion
+
+        #region
+        //Q2.a) Which class is the parent class?
+        //   Shipment
+        //b) Which class is the child class?
+        //ExpressShipment
+        //c) What members are inherited by ExpressShipment?
+        //ExpressShipment inherits the TrackingCode property from Shipment
+        //d) Why is inheritance better than duplicating the same code in multiple classes?
+	    //• Code Reusability: You write common properties and methods once in the parent class instead of repeating them.
+	    //• Easier Maintenance: If you need to update or fix shared code, you only change it in one place(the parent class).
         #endregion
         static void Main(string[] args)
         {

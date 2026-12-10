@@ -39,6 +39,44 @@ namespace C50_GSat_OOP02
         //1. Shipment Class
 
         #endregion
+
+        #region
+        //2. Create Three Shipment Types
+        //StandardShipment
+        //Create a class named StandardShipment that inherits from Shipment.
+        //This class does not contain any additional properties.
+        //Create a constructor that initializes all inherited members using constructor chaining.
+
+
+        //ExpressShipment
+        //        Create a class named ExpressShipment that inherits from Shipment.
+        //        Add the following property:
+        //Property Type
+        //ExtraFee decimal
+        //Requirements:
+        //● ExtraFee must be greater than or equal to 0.
+        //● Override the EstimatedCost property to include the extra fee.
+        //Formula:
+        //DeliveryFee + (Weight × 5) + ExtraFee
+        //Create a constructor that initializes all inherited members and ExtraFee.
+
+
+        //InternationalShipment
+
+        //Create a class named InternationalShipment that inherits from Shipment.
+        //        Add the following properties:
+        //Property Type
+        //DestinationCountry string
+        //CustomsFee decimal
+        //Requirements:
+        //● DestinationCountry cannot be null, empty, or whitespace.
+        //● CustomsFee must be greater than or equal to 0.
+        //● Override the EstimatedCost property to include the customs fee.
+        //Formula:
+        //DeliveryFee + (Weight × 5) + CustomsFee
+        //Create a constructor that initializes all inherited members and the new properties
+
+        #endregion
         static void Main(string[] args)
         {
             Console.WriteLine("Hello, World!");
